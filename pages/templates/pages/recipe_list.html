@@ -1,0 +1,27 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Список рецептов{% endblock %}
+
+{% block content %}
+    <h1>Рецепты</h1>
+    <p>Количество рецептов: {{ recipe_count }}</p>
+    <p>
+        {% if quick_only %}
+            <a href="{% url 'home' %}">Показать все рецепты</a>
+        {% else %}
+            <a href="{% url 'home' %}?quick=1">Быстрые рецепты (меньше 30 минут)</a>
+        {% endif %}
+    </p>
+
+    {% for recipe in recipes %}
+        <article class="recipe-card">
+            {% if recipe.image %}
+                <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+            {% endif %}
+            <h2><a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.title }}</a></h2>
+            <p>Время приготовления: {{ recipe.cook_time_min }} мин.</p>
+        </article>
+    {% empty %}
+        <p>Рецептов пока нет.</p>
+    {% endfor %}
+{% endblock %}

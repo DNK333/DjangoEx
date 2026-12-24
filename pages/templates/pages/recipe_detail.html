@@ -1,0 +1,16 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'home' %}">← К списку рецептов</a></p>
+    <h1>{{ recipe.title }}</h1>
+    {% if recipe.image %}
+        <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+    {% endif %}
+    <p>Время приготовления: {{ recipe.cook_time_min }} мин.</p>
+    <h2>Ингредиенты</h2>
+    <p>{{ recipe.ingredients|linebreaksbr }}</p>
+    <h2>Приготовление</h2>
+    <p>{{ recipe.steps|linebreaksbr }}</p>
+{% endblock %}
